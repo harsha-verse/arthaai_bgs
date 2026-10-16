@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: #F8F9FD;
+  color: #111827;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom smooth shadows matching the modern mobile fintech UI */
+.shadow-soft {
+  box-shadow: 0 4px 20px -2px rgba(99, 102, 241, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-card {
+  box-shadow: 0 10px 30px -4px rgba(79, 70, 229, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-dock {
+  box-shadow: 0 -4px 25px -2px rgba(0, 0, 0, 0.06), 0 10px 30px rgba(79, 70, 229, 0.15);
+}
+
+.shadow-fab {
+  box-shadow: 0 8px 25px -2px rgba(99, 102, 241, 0.45);
+}
+
+/* Tabular numerals for all financial amounts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

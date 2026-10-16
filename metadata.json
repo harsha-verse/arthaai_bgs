@@ -1,0 +1,6 @@
+{
+  "name": "ArthaAI — QR Subsidy Utilization & Rural Financial Intelligence",
+  "description": "Programmable subsidy utilization ledger with Parent-Child QR lineage, camera POS scanner, and Gemini RAG scheme citations.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
