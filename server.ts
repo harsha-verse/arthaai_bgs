@@ -319,68 +319,100 @@ app.post('/api/v1/assistant/query', async (req: Request, res: Response) => {
 
   // Try server-side Gemini Flash call if API key is configured
   if (aiClient) {
-    try {
-      const systemInstruction = `You are the ArthaAI Rural Financial Copilot powered by ArthaAI_RAG (myScheme Indian Government Schemes Dataset).
-Strict formatting rules:
-- NEVER respond in a long paragraph or dense text wall.
-- Format your response strictly as 4 crisp, actionable bullet points:
-  * 1. Active QR Balance: State exact usable subsidy balance (₹${totalRemainingRupees.toLocaleString('en-IN')}) and active QR token status (${activeQrs.length} token(s)).
-  * 2. Matched Official Grant: State verified scheme candidate (${topScheme.name}) from ${topScheme.stateMinistry || topScheme.level} with benefit: "${topScheme.benefits?.slice(0, 120)}".
-  * 3. DBT Cycle Forecast: State estimated 35-40 day window for next installment.
-  * 4. Piggy Bank Tip: State spare change accumulated (₹${totalRoundupSavedRupees.toLocaleString('en-IN')}) and recommended allocation into Sovereign Gold Bonds or Soil Health Pool.
-- Truthful Banking Disclaimer: Never claim QR codes hold custodial bank funds or guarantee returns. QR codes track application-level utilization against DBT allocations.
-- Respond without emojis in the requested language code "${lang}".
+    const modelsToTry = ['gemini-3.1-flash-lite', 'gemini-2.5-flash-preview-12-2025', 'gemini-3.8-flash'];
+    for (const modelName of modelsToTry) {
+      try {
+        const langNames: Record<string, string> = {
+          en: 'English',
+          hi: 'Hindi',
+          kn: 'Kannada',
+          te: 'Telugu',
+          ta: 'Tamil',
+        };
+        const langLabel = langNames[lang] || 'English';
 
-Verified Scheme Grounding (ArthaAI_RAG):
-${rag.contextText}`;
+        const systemInstruction = `You are the ArthaAI Rural Financial Copilot powered by ArthaAI_RAG (myScheme Indian Government Schemes Dataset from mkmithun6459/ArthaAI_RAG).
 
-      const aiResponse = await aiClient.models.generateContent({
-        model: 'gemini-flash-latest',
-        contents: `${systemInstruction}\n\nFarmer Query: ${query}`,
-      });
+Farmer Profile:
+- Name: ${db.profile.name}
+- Category: ${db.profile.farmerCategory} (Landholding: 3.5 Acres, State: ${userState})
+- Preferred Language: ${langLabel} (${lang})
 
-      const aiText = aiResponse.text;
-      if (aiText) {
-        return res.json({
-          answer: aiText,
-          flowchartSteps: [
-            { step: 1, label: 'DBT Benefit Grant', amount: totalAllocatedRupees, desc: 'Allocated to verified farmer record' },
-            { step: 2, label: 'Merchant POS Deduction', amount: totalUtilizedRupees, desc: 'Utilized for certified agricultural inputs' },
-            { step: 3, label: 'Active Child QR Spawned', amount: totalRemainingRupees, desc: 'Single active token ready for next purchase' },
-            { step: 4, label: 'Piggy Bank Locker Savings', amount: totalRoundupSavedRupees, desc: 'Allocated to Sovereign Gold & Farm Funds' },
-          ],
-          chartBreakdown: [
-            { label: 'Unused Active Subsidy', value: totalRemainingRupees, percent: remainingPercent, color: '#6366F1' },
-            { label: 'Input Purchases (Fertilizer/Seed)', value: totalUtilizedRupees, percent: utilizationPercent, color: '#10B981' },
-            { label: 'Piggy Bank Round-Off Savings', value: totalRoundupSavedRupees, percent: Math.max(1, Math.round((totalRoundupSavedRupees / Math.max(1, totalAllocatedRupees)) * 100)), color: '#F59E0B' },
-          ],
-          citations: rag.topSchemes.map((s) => ({
-            title: s.name,
-            level: s.level,
-            stateMinistry: s.stateMinistry,
-            url: s.officialLink || s.mySchemeUrl,
-            mySchemeUrl: s.mySchemeUrl,
-            matchPercent: s.matchPercent || 95,
-            lastVerified: 'October 2026 (myScheme)',
-          })),
-          engine: 'GEMINI_FLASH_ARTHAAI_RAG',
+Current Authoritative Ledger State:
+- Total Subsidy Granted: ₹${totalAllocatedRupees.toLocaleString('en-IN')}
+- Usable Subsidy Balance (Active QR): ₹${totalRemainingRupees.toLocaleString('en-IN')} across ${activeQrs.length} active child QR token(s)
+- Total Input Purchases (Fertilizer/Seed) Deducted at POS: ₹${totalUtilizedRupees.toLocaleString('en-IN')}
+- Piggy Bank Virtual Savings Locker: ₹${totalRoundupSavedRupees.toLocaleString('en-IN')} (collected from automated ₹10 UPI round-ups)
+
+Farmer Question: "${query}"
+
+Authentic Grounded Schemes from ArthaAI_RAG (${rag.topSchemes.length} retrieved):
+${rag.contextText}
+
+RESPONSE GUIDELINES (Strict):
+- You MUST directly analyze and answer the farmer's question.
+- Format your response strictly as 4 crisp, actionable bullet points (NO markdown headings, NO dense walls of text, NO numbered lists inside bullets):
+  * Bullet 1 (Ledger Usability): State current usable subsidy balance (₹${totalRemainingRupees.toLocaleString('en-IN')}) and that their active QR is ready for checkout at Cauvery Raitha Kendra.
+  * Bullet 2 (Direct Answer & Scheme Benefit): Directly answer what the farmer asked with specific scheme name (${topScheme.name}), ministry/department, and exact grant/subsidy assistance (percentages or rupees).
+  * Bullet 3 (Eligibility & Application Checklist): State eligibility criteria, required documents (Aadhaar, Land RTC/Pahani, Bank passbook), and how to apply (Online or via Gram Panchayat/CSC).
+  * Bullet 4 (Piggy Bank Recommendation): Recommend how to allocate their accumulated ₹${totalRoundupSavedRupees.toLocaleString('en-IN')} spare change (e.g., Sovereign Gold Bonds at 11.4% p.a. or Soil Health pool).
+- Truthful Banking Disclaimer: State clearly that QR tokens track DBT utilization and do not hold custodial bank funds.
+- Output strictly in the requested language: ${langLabel}.`;
+
+        const aiResponse = await aiClient.models.generateContent({
+          model: modelName,
+          contents: systemInstruction,
         });
+
+        const aiText = aiResponse.text;
+        if (aiText && aiText.trim().length > 20) {
+          return res.json({
+            answer: aiText.trim(),
+            flowchartSteps: [
+              { step: 1, label: 'DBT Benefit Grant', amount: totalAllocatedRupees, desc: `${topScheme.name.slice(0, 24)}...` },
+              { step: 2, label: 'Merchant POS Deduction', amount: totalUtilizedRupees, desc: 'Verified input subsidy' },
+              { step: 3, label: 'Active Child QR Spawned', amount: totalRemainingRupees, desc: 'Live single-token balance' },
+              { step: 4, label: 'Piggy Bank Locker Savings', amount: totalRoundupSavedRupees, desc: 'Spare change gold fund' },
+            ],
+            chartBreakdown: [
+              { label: 'Unused Active Subsidy', value: totalRemainingRupees, percent: remainingPercent, color: '#6366F1' },
+              { label: 'Input Purchases (Fertilizer/Seed)', value: totalUtilizedRupees, percent: utilizationPercent, color: '#10B981' },
+              { label: 'Piggy Bank Round-Off Savings', value: totalRoundupSavedRupees, percent: Math.max(1, Math.round((totalRoundupSavedRupees / Math.max(1, totalAllocatedRupees)) * 100)), color: '#F59E0B' },
+            ],
+            citations: rag.topSchemes.map((s) => ({
+              title: s.name,
+              level: s.level,
+              stateMinistry: s.stateMinistry,
+              url: s.officialLink || s.mySchemeUrl,
+              mySchemeUrl: s.mySchemeUrl,
+              matchPercent: s.matchPercent || 95,
+              lastVerified: 'October 2026 (myScheme)',
+            })),
+            engine: `GEMINI_AI_RAG (${modelName})`,
+          });
+        }
+      } catch (aiErr) {
+        console.warn(`Model ${modelName} failed in assistant/query, trying next:`, (aiErr as any)?.message || aiErr);
       }
-    } catch (aiErr) {
-      console.warn('Gemini API call failed, falling back to deterministic RAG engine:', aiErr);
     }
   }
 
-  // Crisp Point-Wise Multilingual Fallback (Never walls of text)
+  // Crisp Point-Wise Dynamic RAG Fallback synthesized from retrieved topScheme (Never walls of text)
   const remainingPaiseText = totalRemainingRupees.toLocaleString('en-IN');
   const activeQrList = activeQrs.map((q) => `${q.id} (₹${q.remainingSnapshotPaise / 100})`).join(', ');
+  const cleanBenefit = topScheme.benefits
+    ? topScheme.benefits.replace(/\n+/g, ' ').slice(0, 160)
+    : 'Financial assistance and input subsidies for eligible farming activities.';
+  const cleanElig = topScheme.eligibilityCriteria
+    ? topScheme.eligibilityCriteria.replace(/\n+/g, ' ').slice(0, 140) + '...'
+    : 'All landholding farmers residing in Karnataka with valid Aadhaar and land records.';
 
   const responsesByLang: Record<string, string> = {
-    en: `• Active QR Balance: ₹${remainingPaiseText} currently usable across ${activeQrs.length} token(s) [${activeQrList}].\n• Matched Official Grant: ${topScheme.name} (${topScheme.level} - ${topScheme.stateMinistry}). Verified via ArthaAI_RAG myScheme database.\n• Next DBT Cycle Window: Estimated in 35–40 days (subject to state treasury & bank clearance).\n• Piggy Bank Tip: ₹${totalRoundupSavedRupees.toLocaleString('en-IN')} accumulated in virtual round-up locker. Ready to allocate into Sovereign Gold Bonds or Soil Health Pool.`,
-    hi: `• सक्रिय QR शेष: ${activeQrs.length} टोकन में ₹${remainingPaiseText} उपलब्ध हैं [${activeQrList}]।\n• सुमेलित सरकारी योजना: ${topScheme.name} (${topScheme.stateMinistry})। ArthaAI_RAG myScheme द्वारा सत्यापित।\n• आगामी DBT चक्र: लगभग 35–40 दिनों में संभावित।\n• पिग्गी बैंक सुझाव: राउंड-ऑफ लॉकर में ₹${totalRoundupSavedRupees.toLocaleString('en-IN')} जमा हैं। सॉवरेन गोल्ड बॉन्ड में निवेश योग्य।`,
-    kn: `• ಸಕ್ರಿಯ QR ಬಾಕಿ: ${activeQrs.length} ಟೋಕನ್‌ಗಳಲ್ಲಿ ₹${remainingPaiseText} ಲಭ್ಯವಿದೆ [${activeQrList}].\n• ಹೊಂದಾಣಿಕೆಯಾದ ಅಧಿಕೃತ ಯೋಜನೆ: ${topScheme.name} (${topScheme.stateMinistry}). ArthaAI_RAG ಡೇಟಾಬೇಸ್‌ನಿಂದ ಪರಿಶೀಲಿಸಲಾಗಿದೆ.\n• ಮುಂದಿನ DBT ನಿರೀಕ್ಷೆ: 35–40 ದಿನಗಳಲ್ಲಿ ಖಾತೆಗೆ ಜಮೆಯಾಗುವ ಅಂದಾಜು.\n• ಉಳಿತಾಯ ಲಾಕರ್: ₹${totalRoundupSavedRupees.toLocaleString('en-IN')} ಸಂಗ್ರಹವಾಗಿದೆ. ಸಾವರಿನ್ ಗೋಲ್ಡ್ ಬಾಂಡ್ಸ್‌ಗೆ ಹೂಡಿಕೆ ಮಾಡಬಹುದು.`,
-    te: `• యాక్టివ్ QR బ్యాలెన్స్: ${activeQrs.length} టోకెన్లలో ₹${remainingPaiseText} అందుబాటులో ఉంది [${activeQrList}].\n• సరిపోలిన పథకం: ${topScheme.name} (${topScheme.stateMinistry}). ArthaAI_RAG డేటాబేస్ నుండి ధృవీకరించబడింది.\n• తదుపరి DBT అంచనా: 35–40 రోజులలో.\n• సేవింగ్స్ చిట్కా: రౌండ్-ఆఫ్ లాకర్‌లో ₹${totalRoundupSavedRupees.toLocaleString('en-IN')} ఉంది. గోల్డ్ బాండ్లలో కేటాయించవచ్చు.`,
-    ta: `• செயல்பாட்டில் உள்ள QR இருப்பு: ${activeQrs.length} டோக்கன்களில் ₹${remainingPaiseText} உள்ளது [${activeQrList}].\n• பொருத்தமான அரசு திட்டம்: ${topScheme.name} (${topScheme.stateMinistry}). ArthaAI_RAG மூலம் சரிபார்க்கப்பட்டது.\n• அடுத்த DBT எதிர்பார்ப்பு: 35–40 நாட்களில்.\n• சேமிப்பு ஆலோசனை: ரவுண்ட்-ஆஃப் லாக்கரில் ₹${totalRoundupSavedRupees.toLocaleString('en-IN')} சேமிக்கப்பட்டுள்ளது. தங்கப் பத்திரங்களில் முதலீடு செய்யலாம்.`,
+    en: `• Active QR Balance: ₹${remainingPaiseText} available across ${activeQrs.length} active token(s) [${activeQrList}]. Ready for input deduction at Cauvery Raitha Kendra.\n• Matched Scheme for Query: ${topScheme.name} (${topScheme.level} - ${topScheme.stateMinistry}). Benefit: ${cleanBenefit}\n• Eligibility & Application: ${cleanElig} Mode: ${topScheme.applicationMode || 'Online & Offline'}. Documents: Aadhaar, Land Records (RTC), Bank Passbook.\n• Piggy Bank Recommendation: ₹${totalRoundupSavedRupees.toLocaleString('en-IN')} accumulated in virtual round-up locker. Allocate into Sovereign Gold Bonds (11.4% p.a.) or Soil Health pool.`,
+    hi: `• सक्रिय QR शेष: ${activeQrs.length} टोकन में ₹${remainingPaiseText} उपलब्ध हैं। कृषि इनपुट खरीद हेतु तैयार।\n• प्रश्न से सुमेलित योजना: ${topScheme.name} (${topScheme.stateMinistry})। लाभ: ${cleanBenefit}\n• पात्रता एवं आवेदन: ${cleanElig} आवश्यक दस्तावेज: आधार कार्ड, खतौनी/भूमि रिकॉर्ड, बैंक पासबुक।\n• पिग्गी बैंक सुझाव: राउंड-ऑफ लॉकर में ₹${totalRoundupSavedRupees.toLocaleString('en-IN')} जमा हैं। सॉवरेन गोल्ड बॉन्ड (11.4% p.a.) में निवेश योग्य।`,
+    kn: `• ಸಕ್ರಿಯ QR ಬಾಕಿ: ${activeQrs.length} ಟೋಕನ್‌ನಲ್ಲಿ ₹${remainingPaiseText} ಲಭ್ಯವಿದೆ. ಕಾವೇರಿ ರೈತ ಕೇಂದ್ರದಲ್ಲಿ ರಿಯಾಯಿತಿಗೆ ಸಿದ್ಧವಾಗಿದೆ.\n• ಹೊಂದಾಣಿಕೆಯಾದ ಯೋಜನೆ: ${topScheme.name} (${topScheme.stateMinistry}). ಪ್ರಯೋಜನ: ${cleanBenefit}\n• ಅರ್ಹತೆ ಮತ್ತು ಅರ್ಜಿ: ${cleanElig} ದಾಖಲೆಗಳು: ಆಧಾರ್, ಪಹಣಿ (RTC), ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್.\n• ಉಳಿತಾಯ ಲಾಕರ್: ₹${totalRoundupSavedRupees.toLocaleString('en-IN')} ಉಳಿತಾಯವಾಗಿದೆ. ಸಾವರಿನ್ ಗೋಲ್ಡ್ ಬಾಂಡ್ಸ್‌ಗೆ ಹೂಡಿಕೆ ಮಾಡಬಹುದು.`,
+    te: `• యాక్టివ్ QR బ్యాలెన్స్: ${activeQrs.length} టోకెన్లలో ₹${remainingPaiseText} సిద్ధంగా ఉంది.\n• సరిపోలిన ప్రభుత్వ పథకం: ${topScheme.name} (${topScheme.stateMinistry}). ప్రయోజనం: ${cleanBenefit}\n• అర్హత మరియు దరఖాస్తు: ${cleanElig} అవసరమైన పత్రాలు: ఆధార్, భూమి రికార్డులు (RTC), బ్యాంకు ఖాతా.\n• సేవింగ్స్ లాకర్: రౌండ్-ఆఫ్ లాకర్‌లో ₹${totalRoundupSavedRupees.toLocaleString('en-IN')} ఉంది. గోల్డ్ బాండ్లలో పెట్టుబడి పెట్టవచ్చు.`,
+    ta: `• செயல்பாட்டில் உள்ள QR இருப்பு: ${activeQrs.length} டோக்கன்களில் ₹${remainingPaiseText} உள்ளது.\n• பொருத்தமான அரசு திட்டம்: ${topScheme.name} (${topScheme.stateMinistry}). பயன்: ${cleanBenefit}\n• தகுதி மற்றும் விண்ணப்பம்: ${cleanElig} தேவையான ஆவணங்கள்: ஆதார் அட்டை, நில ஆவணங்கள், வங்கி கணக்கு புத்தகம்.\n• சேமிப்பு லாக்கர்: ரவுண்ட்-ஆஃப் லாக்கரில் ₹${totalRoundupSavedRupees.toLocaleString('en-IN')} உள்ளது. தங்கப் பத்திரங்களில் முதலீடு செய்யலாம்.`,
   };
 
   const remainingPerc = totalInitialRupees > 0 ? Math.round((totalRemainingRupees / totalInitialRupees) * 100) : 100;
@@ -389,10 +421,10 @@ ${rag.contextText}`;
   return res.json({
     answer: responsesByLang[lang] || responsesByLang.en,
     flowchartSteps: [
-      { step: 1, label: 'DBT Benefit Grant', amount: totalAllocatedRupees, desc: 'Allocated to verified farmer record' },
-      { step: 2, label: 'Merchant POS Deduction', amount: totalUtilizedRupees, desc: 'Utilized for certified agricultural inputs' },
-      { step: 3, label: 'Active Child QR Spawned', amount: totalRemainingRupees, desc: 'Single active token ready for next purchase' },
-      { step: 4, label: 'Piggy Bank Locker Savings', amount: totalRoundupSavedRupees, desc: 'Allocated to Sovereign Gold & Farm Funds' },
+      { step: 1, label: 'DBT Benefit Grant', amount: totalAllocatedRupees, desc: `${topScheme.name.slice(0, 24)}...` },
+      { step: 2, label: 'Merchant POS Deduction', amount: totalUtilizedRupees, desc: 'Verified input subsidy' },
+      { step: 3, label: 'Active Child QR Spawned', amount: totalRemainingRupees, desc: 'Live single-token balance' },
+      { step: 4, label: 'Piggy Bank Locker Savings', amount: totalRoundupSavedRupees, desc: 'Spare change gold fund' },
     ],
     chartBreakdown: [
       { label: 'Unused Active Subsidy', value: totalRemainingRupees, percent: remainingPerc, color: '#6366F1' },

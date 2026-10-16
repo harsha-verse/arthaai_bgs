@@ -783,125 +783,187 @@ export default function App() {
   // =========================================================================
   if (activeRole === null) {
     return (
-      <div className="min-h-screen bg-[#F8F9FD] text-[#111827] flex flex-col justify-center px-4 py-8">
-        <div className="max-w-md w-full mx-auto space-y-6">
-          {/* Brand header */}
-          <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-3xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center font-bold text-2xl shadow-card mx-auto">
-              A
-            </div>
-            <h1 className="text-2xl font-extrabold text-neutral-900 tracking-tight">ArthaAI</h1>
-            <p className="text-xs text-neutral-500 max-w-xs mx-auto">
-              Subsidy Utilization Tracking & Rural Financial Intelligence Platform
-            </p>
-          </div>
-
-          {/* Role Selection Tabs */}
-          <div className="bg-white rounded-[32px] p-6 border border-neutral-200/80 shadow-soft space-y-5">
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2">
-                Select Your Portal Role:
-              </label>
-              <div className="grid grid-cols-3 gap-2 p-1 bg-neutral-100 rounded-2xl">
-                <button
-                  type="button"
-                  onClick={() => setActiveRole('FARMER')}
-                  className={`py-2 px-1 text-xs font-bold rounded-xl transition ${
-                    activeRole === 'FARMER' ? 'bg-white text-indigo-700 shadow-sm' : 'text-neutral-500'
-                  }`}
-                >
-                  Beneficiary
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveRole('MERCHANT')}
-                  className={`py-2 px-1 text-xs font-bold rounded-xl transition ${
-                    activeRole === 'MERCHANT' ? 'bg-white text-indigo-700 shadow-sm' : 'text-neutral-500'
-                  }`}
-                >
-                  Merchant POS
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveRole('ADMIN')}
-                  className={`py-2 px-1 text-xs font-bold rounded-xl transition ${
-                    activeRole === 'ADMIN' ? 'bg-white text-indigo-700 shadow-sm' : 'text-neutral-500'
-                  }`}
-                >
-                  Admin Audit
-                </button>
-              </div>
-            </div>
-
-            {/* Beneficiary Setup Form */}
-            <form onSubmit={(e) => handleLoginSubmit(e, 'FARMER')} className="space-y-3.5">
-              <div>
-                <label className="block text-xs font-bold text-neutral-700 mb-1">Full Name</label>
-                <input
-                  type="text"
-                  value={loginName}
-                  onChange={(e) => setLoginName(e.target.value)}
-                  placeholder="Enter full name"
-                  className="w-full px-3.5 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  required
-                />
+      <div className="min-h-screen bg-[#F8F9FD] text-[#111827] flex flex-col justify-center px-4 sm:px-6 lg:px-8 py-10">
+        <div className="max-w-5xl w-full mx-auto">
+          {/* Main Container: 2-column on desktop, stacked on mobile */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Column: Brand & Feature Highlights (Desktop Hero) */}
+            <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+              <div className="inline-flex items-center gap-3">
+                <div className="w-14 h-14 rounded-3xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center font-bold text-2xl shadow-card">
+                  A
+                </div>
+                <div>
+                  <h1 className="text-3xl font-extrabold text-neutral-900 tracking-tight">ArthaAI</h1>
+                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">
+                    Dual Web & Mobile Platform
+                  </span>
+                </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-neutral-700 mb-1">Mobile Number</label>
-                <input
-                  type="text"
-                  value={loginPhone}
-                  onChange={(e) => setLoginPhone(e.target.value)}
-                  placeholder="+91 98450 11223"
-                  className="w-full px-3.5 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  required
-                />
-              </div>
-
-              {/* Occupation selection right at login */}
-              <div>
-                <label className="block text-xs font-bold text-neutral-700 mb-1">
-                  Primary Rural Occupation / Category
-                </label>
-                <select
-                  value={loginCategory}
-                  onChange={(e) => setLoginCategory(e.target.value as FarmerCategory)}
-                  className="w-full px-3.5 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                >
-                  {FARMER_CATEGORIES.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
-                <p className="text-[11px] text-neutral-400 mt-1">
-                  Auto-customizes matched DBT subsidies & RAG guidance
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight leading-snug">
+                  Subsidy Utilization Tracking & Rural Financial Intelligence
+                </h2>
+                <p className="text-sm text-neutral-600 mt-2.5 leading-relaxed">
+                  Cryptographic Parent-Child QR subsidy lineage, automated UPI SMS micro-savings,
+                  and an authentic 2,066-scheme hybrid RAG engine built for India's rural economy.
                 </p>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-neutral-700 mb-1">Language</label>
-                <select
-                  value={loginLanguage}
-                  onChange={(e) => setLoginLanguage(e.target.value as SupportedLanguage)}
-                  className="w-full px-3.5 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200 text-sm font-semibold"
-                >
-                  <option value="en">English</option>
-                  <option value="hi">हिन्दी (Hindi)</option>
-                  <option value="kn">ಕನ್ನಡ (Kannada)</option>
-                  <option value="te">తెలుగు (Telugu)</option>
-                  <option value="ta">தமிழ் (Tamil)</option>
-                </select>
-              </div>
+              {/* 4 Feature Highlights */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left pt-2">
+                <div className="p-3.5 rounded-2xl bg-white border border-neutral-200/80 shadow-xs space-y-1">
+                  <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-xs">
+                    <QrCode className="w-4 h-4" />
+                  </div>
+                  <h4 className="text-xs font-bold text-neutral-900">Parent-Child QR Lineage</h4>
+                  <p className="text-[11px] text-neutral-500 leading-snug">
+                    Zero-PII tamper-proof voucher tokens with offline-first atomic clearance.
+                  </p>
+                </div>
 
-              <button
-                type="submit"
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-card transition active:scale-98"
-              >
-                Enter Beneficiary Portal
-              </button>
-            </form>
+                <div className="p-3.5 rounded-2xl bg-white border border-neutral-200/80 shadow-xs space-y-1">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs">
+                    <Coins className="w-4 h-4" />
+                  </div>
+                  <h4 className="text-xs font-bold text-neutral-900">Piggy Bank Locker</h4>
+                  <p className="text-[11px] text-neutral-500 leading-snug">
+                    Auto ₹10 round-up spare change invested into Sovereign Gold & Rural funds.
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-white border border-neutral-200/80 shadow-xs space-y-1">
+                  <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xs">
+                    <Sparkles className="w-4 h-4" />
+                  </div>
+                  <h4 className="text-xs font-bold text-neutral-900">ArthaAI_RAG Engine</h4>
+                  <p className="text-[11px] text-neutral-500 leading-snug">
+                    Hybrid vector + keyword rank explorer querying 2,066+ official schemes.
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-white border border-neutral-200/80 shadow-xs space-y-1">
+                  <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs">
+                    <Camera className="w-4 h-4" />
+                  </div>
+                  <h4 className="text-xs font-bold text-neutral-900">Merchant POS Camera</h4>
+                  <p className="text-[11px] text-neutral-500 leading-snug">
+                    Instant hardware camera scanner & immutable government audit lineage.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Portal Role Selection & Login */}
+            <div className="lg:col-span-6 w-full">
+              <div className="bg-white rounded-[32px] p-6 sm:p-8 border border-neutral-200/80 shadow-soft space-y-6">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2.5">
+                    Select Your Portal Role:
+                  </label>
+                  <div className="grid grid-cols-3 gap-2 p-1.5 bg-neutral-100 rounded-2xl">
+                    <button
+                      type="button"
+                      onClick={() => setActiveRole('FARMER')}
+                      className={`py-2 px-1 text-xs font-bold rounded-xl transition ${
+                        activeRole === 'FARMER' ? 'bg-white text-indigo-700 shadow-sm' : 'text-neutral-500'
+                      }`}
+                    >
+                      Beneficiary
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveRole('MERCHANT')}
+                      className={`py-2 px-1 text-xs font-bold rounded-xl transition ${
+                        activeRole === 'MERCHANT' ? 'bg-white text-indigo-700 shadow-sm' : 'text-neutral-500'
+                      }`}
+                    >
+                      Merchant POS
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveRole('ADMIN')}
+                      className={`py-2 px-1 text-xs font-bold rounded-xl transition ${
+                        activeRole === 'ADMIN' ? 'bg-white text-indigo-700 shadow-sm' : 'text-neutral-500'
+                      }`}
+                    >
+                      Admin Audit
+                    </button>
+                  </div>
+                </div>
+
+                {/* Beneficiary Setup Form */}
+                <form onSubmit={(e) => handleLoginSubmit(e, 'FARMER')} className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-bold text-neutral-700 mb-1">Full Name</label>
+                    <input
+                      type="text"
+                      value={loginName}
+                      onChange={(e) => setLoginName(e.target.value)}
+                      placeholder="Enter full name"
+                      className="w-full px-4 py-3 rounded-2xl bg-neutral-50 border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-neutral-700 mb-1">Mobile Number</label>
+                    <input
+                      type="text"
+                      value={loginPhone}
+                      onChange={(e) => setLoginPhone(e.target.value)}
+                      placeholder="+91 98450 11223"
+                      className="w-full px-4 py-3 rounded-2xl bg-neutral-50 border border-neutral-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      required
+                    />
+                  </div>
+
+                  {/* Occupation selection right at login */}
+                  <div>
+                    <label className="block text-xs font-bold text-neutral-700 mb-1">
+                      Primary Rural Occupation / Category
+                    </label>
+                    <select
+                      value={loginCategory}
+                      onChange={(e) => setLoginCategory(e.target.value as FarmerCategory)}
+                      className="w-full px-4 py-3 rounded-2xl bg-neutral-50 border border-neutral-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    >
+                      {FARMER_CATEGORIES.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
+                        </option>
+                      ))}
+                    </select>
+                    <p className="text-[11px] text-neutral-400 mt-1">
+                      Auto-customizes matched DBT subsidies & RAG guidance
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-neutral-700 mb-1">Language</label>
+                    <select
+                      value={loginLanguage}
+                      onChange={(e) => setLoginLanguage(e.target.value as SupportedLanguage)}
+                      className="w-full px-4 py-3 rounded-2xl bg-neutral-50 border border-neutral-200 text-sm font-semibold"
+                    >
+                      <option value="en">English</option>
+                      <option value="hi">हिन्दी (Hindi)</option>
+                      <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                      <option value="te">తెలుగు (Telugu)</option>
+                      <option value="ta">தமிழ் (Tamil)</option>
+                    </select>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-card transition active:scale-98"
+                  >
+                    Enter Beneficiary Portal
+                  </button>
+                </form>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -915,29 +977,36 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#F8F9FD] text-[#111827] flex flex-col font-sans select-none pb-12">
         {/* Merchant Header */}
-        <header className="sticky top-0 z-30 bg-[#111827] text-white px-4 py-3.5 shadow-md">
-          <div className="max-w-md mx-auto flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-bold">
+        <header className="sticky top-0 z-30 bg-[#111827] text-white px-4 sm:px-6 lg:px-8 py-3.5 shadow-md">
+          <div className="max-w-6xl mx-auto flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center font-bold text-base shadow-sm">
                 M
               </div>
               <div>
-                <h1 className="text-sm font-bold leading-tight">Cauvery Raitha Kendra</h1>
-                <p className="text-[11px] text-neutral-400 leading-none">Merchant POS Scanner Terminal</p>
+                <h1 className="text-sm sm:text-base font-bold leading-tight">Cauvery Raitha Kendra</h1>
+                <p className="text-xs text-neutral-400 leading-none">Merchant POS Scanner Terminal · Bellur Hub</p>
               </div>
             </div>
 
-            <button
-              onClick={() => setActiveRole(null)}
-              className="text-xs px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-neutral-300 font-semibold flex items-center gap-1 transition"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Switch Role</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                POS Online
+              </span>
+
+              <button
+                onClick={() => setActiveRole(null)}
+                className="text-xs px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-neutral-200 font-semibold flex items-center gap-1.5 transition"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Switch Role</span>
+              </button>
+            </div>
           </div>
         </header>
 
-        <main className="flex-1 max-w-md w-full mx-auto px-4 pt-4 space-y-5">
+        <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 pb-12 space-y-6">
           {/* POS Status Banner */}
           <div className="p-4 rounded-3xl bg-indigo-50 border border-indigo-100 flex items-center justify-between">
             <div>
@@ -949,8 +1018,12 @@ export default function App() {
             <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
           </div>
 
-          {/* Scanner Card */}
-          <div className="bg-white rounded-3xl p-5 border border-neutral-200/80 shadow-soft space-y-4">
+          {/* Desktop 2-Column Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left Column: Scanner & Verification */}
+            <div className="lg:col-span-7 space-y-5">
+              {/* Scanner Card */}
+              <div className="bg-white rounded-3xl p-5 border border-neutral-200/80 shadow-soft space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-sm text-neutral-900 flex items-center gap-2">
                 <Camera className="w-4 h-4 text-indigo-600" />
@@ -1108,8 +1181,12 @@ export default function App() {
             </form>
           )}
 
-          {/* Receipt card */}
-          {deductionResult && (
+            </div>
+
+            {/* Right Column: Receipt & Transaction Clearance History */}
+            <div className="lg:col-span-5 space-y-5">
+              {/* Receipt card */}
+              {deductionResult && (
             <div className="p-4 rounded-3xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-2">
               <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm">
                 <CheckCircle2 className="w-5 h-5" />
@@ -1158,7 +1235,9 @@ export default function App() {
               ))}
             </div>
           </div>
-        </main>
+        </div>
+      </div>
+    </main>
       </div>
     );
   }
@@ -1169,80 +1248,146 @@ export default function App() {
   if (activeRole === 'ADMIN') {
     return (
       <div className="min-h-screen bg-[#F8F9FD] text-[#111827] flex flex-col font-sans select-none pb-12">
-        <header className="sticky top-0 z-30 bg-[#111827] text-white px-4 py-3.5 shadow-md">
-          <div className="max-w-md mx-auto flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-purple-600 flex items-center justify-center font-bold">
+        <header className="sticky top-0 z-30 bg-[#111827] text-white px-4 sm:px-6 lg:px-8 py-3.5 shadow-md">
+          <div className="max-w-7xl mx-auto flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-purple-600 flex items-center justify-center font-bold text-base shadow-sm">
                 A
               </div>
               <div>
-                <h1 className="text-sm font-bold leading-tight">ArthaAI Audit Console</h1>
-                <p className="text-[11px] text-neutral-400 leading-none">Government & Agency Oversight</p>
+                <h1 className="text-sm sm:text-base font-bold leading-tight">ArthaAI Audit Console</h1>
+                <p className="text-xs text-neutral-400 leading-none">Government & Agency Oversight · Zero-Leakage Ledger</p>
               </div>
             </div>
 
-            <button
-              onClick={() => setActiveRole(null)}
-              className="text-xs px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-neutral-300 font-semibold flex items-center gap-1 transition"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Switch Role</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={exportAdminCsv}
+                className="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition"
+              >
+                <FileSpreadsheet className="w-3.5 h-3.5" />
+                <span>Export CSV</span>
+              </button>
+
+              <button
+                onClick={() => setActiveRole(null)}
+                className="text-xs px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-neutral-200 font-semibold flex items-center gap-1.5 transition"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Switch Role</span>
+              </button>
+            </div>
           </div>
         </header>
 
-        <main className="flex-1 max-w-md w-full mx-auto px-4 pt-4 space-y-5">
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-neutral-900">Subsidy Lineage Audit</h2>
-              <p className="text-xs text-neutral-500">Append-only immutable record trail</p>
+              <h2 className="text-xl font-extrabold text-neutral-900 tracking-tight">Subsidy Lineage Audit</h2>
+              <p className="text-xs text-neutral-500">Append-only cryptographic lineage record trail</p>
             </div>
-            <button
-              onClick={exportAdminCsv}
-              className="px-3.5 py-2 rounded-xl bg-neutral-900 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition"
-            >
-              <FileSpreadsheet className="w-3.5 h-3.5" />
-              <span>Export CSV</span>
-            </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          {/* 4-Card KPI Strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="p-4 rounded-2xl bg-white border border-neutral-200 shadow-soft">
-              <span className="text-[10px] font-bold text-neutral-400 uppercase">Allocations Tracked</span>
-              <div className="text-xl font-extrabold text-neutral-900 mt-0.5 tabular-nums">
+              <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wide">Allocations Tracked</span>
+              <div className="text-2xl font-extrabold text-neutral-900 mt-1 tabular-nums">
                 ₹{totalInitialRupees.toLocaleString('en-IN')}
               </div>
             </div>
+
             <div className="p-4 rounded-2xl bg-white border border-neutral-200 shadow-soft">
-              <span className="text-[10px] font-bold text-neutral-400 uppercase">Verified Utilization</span>
-              <div className="text-xl font-extrabold text-indigo-600 mt-0.5 tabular-nums">
+              <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wide">Verified Utilization</span>
+              <div className="text-2xl font-extrabold text-indigo-600 mt-1 tabular-nums">
                 ₹{totalUtilizedRupees.toLocaleString('en-IN')}
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white border border-neutral-200 shadow-soft">
+              <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wide">Active Remaining Balance</span>
+              <div className="text-2xl font-extrabold text-emerald-600 mt-1 tabular-nums">
+                ₹{totalRemainingRupees.toLocaleString('en-IN')}
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white border border-neutral-200 shadow-soft">
+              <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wide">Tracked Lineage QRs</span>
+              <div className="text-2xl font-extrabold text-purple-600 mt-1 tabular-nums">
+                {state.qrRecords.length}
               </div>
             </div>
           </div>
 
-          {/* Security Audit Trail */}
-          <div className="bg-white rounded-3xl p-5 border border-neutral-200/80 shadow-soft space-y-3">
-            <h3 className="font-bold text-sm text-neutral-900 flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>Security & Lineage Events</span>
-            </h3>
+          {/* Responsive Desktop 2-Column Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left Column (8 cols): Lineage & Clearances */}
+            <div className="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-6 border border-neutral-200/80 shadow-soft space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="font-bold text-sm text-neutral-900 flex items-center gap-2">
+                  <Coins className="w-4 h-4 text-purple-600" />
+                  <span>Merchant Utilization Lineage Records</span>
+                </h3>
+                <span className="text-xs text-neutral-400 font-semibold">
+                  {state.utilizationLedger.length} Total Transactions
+                </span>
+              </div>
 
-            <div className="space-y-2">
-              {state.auditEvents.map((ev) => (
-                <div key={ev.id} className="p-3 rounded-2xl bg-neutral-50 border border-neutral-200 text-xs space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-[10px] px-2 py-0.5 rounded bg-neutral-900 text-white">
-                      {ev.actorRole}
-                    </span>
-                    <span className="text-neutral-400 text-[10px]">
-                      {new Date(ev.createdAt).toLocaleTimeString('en-IN')}
-                    </span>
+              <div className="divide-y divide-neutral-100 text-xs">
+                {state.utilizationLedger.length === 0 ? (
+                  <p className="py-6 text-center text-neutral-400">No merchant deductions recorded yet.</p>
+                ) : (
+                  state.utilizationLedger.map((row) => (
+                    <div key={row.id} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div className="space-y-0.5">
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-neutral-900">{row.itemDescription}</span>
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-purple-50 text-purple-700 font-semibold">
+                            {row.merchantName}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-neutral-400 font-mono">
+                          Consumed: {row.consumedQrId} · Child: {row.generatedChildQrId || 'None'}
+                        </p>
+                      </div>
+
+                      <div className="text-left sm:text-right">
+                        <span className="font-extrabold text-emerald-700 text-sm tabular-nums block">
+                          -₹{(row.amountDeductedPaise / 100).toLocaleString('en-IN')}
+                        </span>
+                        <span className="text-[10px] text-neutral-400">
+                          {new Date(row.createdAt).toLocaleString('en-IN')}
+                        </span>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+
+            {/* Right Column (4 cols): Security & Lineage Events */}
+            <div className="lg:col-span-4 bg-white rounded-3xl p-5 sm:p-6 border border-neutral-200/80 shadow-soft space-y-4">
+              <h3 className="font-bold text-sm text-neutral-900 flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                <span>Security & Lineage Events</span>
+              </h3>
+
+              <div className="space-y-2.5 max-h-[500px] overflow-y-auto">
+                {state.auditEvents.map((ev) => (
+                  <div key={ev.id} className="p-3 rounded-2xl bg-neutral-50 border border-neutral-200 text-xs space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-[10px] px-2 py-0.5 rounded bg-neutral-900 text-white">
+                        {ev.actorRole}
+                      </span>
+                      <span className="text-neutral-400 text-[10px]">
+                        {new Date(ev.createdAt).toLocaleTimeString('en-IN')}
+                      </span>
+                    </div>
+                    <p className="font-semibold text-neutral-800">{ev.action}</p>
+                    <p className="text-neutral-500 text-[11px] leading-snug">{ev.details}</p>
                   </div>
-                  <p className="font-semibold text-neutral-800">{ev.action}</p>
-                  <p className="text-neutral-500 text-[11px]">{ev.details}</p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </main>
@@ -1255,7 +1400,7 @@ export default function App() {
   // (Merchant is completely removed from this panel!)
   // =========================================================================
   return (
-    <div className="min-h-screen bg-[#F8F9FD] text-[#111827] flex flex-col pb-28 select-none font-sans">
+    <div className="min-h-screen bg-[#F8F9FD] text-[#111827] flex flex-col pb-24 md:pb-12 select-none font-sans">
       {/* Toast notifications */}
       {roundupToast && (
         <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-[#111827] text-white text-xs px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 border border-white/10 animate-fade-in">
@@ -1265,8 +1410,8 @@ export default function App() {
       )}
 
       {/* TOP HEADER */}
-      <header className="sticky top-0 z-30 bg-[#F8F9FD]/95 backdrop-blur-md px-4 py-3.5 border-b border-neutral-100">
-        <div className="max-w-md mx-auto flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-4 sm:px-6 lg:px-8 py-3.5 border-b border-neutral-200/80 shadow-xs">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="relative">
               <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-500 text-white flex items-center justify-center font-bold text-base shadow-sm ring-2 ring-white">
@@ -1276,14 +1421,91 @@ export default function App() {
             </div>
 
             <div>
-              <p className="text-xs text-neutral-500 font-medium leading-none">Welcome back,</p>
-              <h1 className="text-base font-bold text-neutral-900 mt-1 leading-tight flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5">
+                <span className="text-xs font-extrabold text-indigo-700 tracking-tight">ArthaAI</span>
+                <span className="hidden sm:inline-block text-[10px] font-bold px-2 py-0.2 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                  Beneficiary Portal
+                </span>
+              </div>
+              <h1 className="text-sm sm:text-base font-bold text-neutral-900 leading-tight">
                 <span>{state.profile.name}</span>
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          {/* DESKTOP NAVIGATION TABS (Visible on md: and up) */}
+          <div className="hidden md:flex items-center gap-1 bg-neutral-100/90 p-1 rounded-2xl border border-neutral-200">
+            <button
+              onClick={() => setBeneficiaryTab('wallet')}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                beneficiaryTab === 'wallet'
+                  ? 'bg-white text-indigo-600 shadow-xs'
+                  : 'text-neutral-600 hover:text-neutral-900'
+              }`}
+            >
+              <Wallet className="w-4 h-4" />
+              <span>Wallet</span>
+            </button>
+
+            <button
+              onClick={() => setBeneficiaryTab('piggy')}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                beneficiaryTab === 'piggy'
+                  ? 'bg-white text-indigo-600 shadow-xs'
+                  : 'text-neutral-600 hover:text-neutral-900'
+              }`}
+            >
+              <Coins className="w-4 h-4" />
+              <span>Piggy Bank</span>
+              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 tabular-nums">
+                ₹{totalRoundupRupees}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setBeneficiaryTab('messages')}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                beneficiaryTab === 'messages'
+                  ? 'bg-white text-indigo-600 shadow-xs'
+                  : 'text-neutral-600 hover:text-neutral-900'
+              }`}
+            >
+              <Smartphone className="w-4 h-4" />
+              <span>SMS Ingest & Audit</span>
+              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-blue-100 text-blue-800">
+                {parsedSmsAudit.length}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setBeneficiaryTab('schemes')}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                beneficiaryTab === 'schemes'
+                  ? 'bg-white text-indigo-600 shadow-xs'
+                  : 'text-neutral-600 hover:text-neutral-900'
+              }`}
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>Schemes & RAG</span>
+              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-800">
+                2,066
+              </span>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {/* Desktop Quick "Show QR" button */}
+            {primaryQr && (
+              <button
+                onClick={() => setSelectedQrModal(primaryQr)}
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs active:scale-95 transition"
+                title="Show Active Subsidy QR"
+              >
+                <QrCode className="w-3.5 h-3.5" />
+                <span>My QR</span>
+              </button>
+            )}
+
             {/* Subdomain Category Switcher */}
             <select
               value={state.profile.farmerCategory}
@@ -1323,228 +1545,313 @@ export default function App() {
       </header>
 
       {/* BENEFICIARY CONTENT */}
-      <main className="flex-1 max-w-md w-full mx-auto px-4 pt-4 space-y-5">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-24 md:pb-12 space-y-6">
         {/* ==================== SUB-TAB 1: WALLET (HOME) ==================== */}
         {beneficiaryTab === 'wallet' && (
-          <div className="space-y-5">
-            {/* HERO BALANCE CARD (Matching Design A & Design B & Screen 1) */}
-            <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#6366F1] via-[#5457EE] to-[#7C3AED] text-white p-6 shadow-card">
-              <div className="pointer-events-none absolute -right-12 -top-12 w-44 h-44 rounded-full border border-white/15 opacity-60" />
-              <div className="pointer-events-none absolute -right-4 -top-4 w-28 h-28 rounded-full border border-white/20 opacity-80" />
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Left Column (7 cols): Hero Balance, Allocations, Recent Transactions */}
+              <div className="lg:col-span-7 space-y-6">
+                {/* HERO BALANCE CARD */}
+                <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#6366F1] via-[#5457EE] to-[#7C3AED] text-white p-6 sm:p-7 shadow-card">
+                  <div className="pointer-events-none absolute -right-12 -top-12 w-44 h-44 rounded-full border border-white/15 opacity-60" />
+                  <div className="pointer-events-none absolute -right-4 -top-4 w-28 h-28 rounded-full border border-white/20 opacity-80" />
 
-              <div className="relative z-10 space-y-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span className="text-xs uppercase tracking-wider text-white/80 font-medium">
-                      Current Subsidy Balance
-                    </span>
-                    <div className="text-3xl font-extrabold tracking-tight mt-1 tabular-nums">
-                      ₹{totalRemainingRupees.toLocaleString('en-IN')}.00
-                    </div>
-                  </div>
-                  <button
-                    onClick={triggerManualDemoCredit}
-                    title="Simulate DBT Credit (+₹4,000)"
-                    className="w-10 h-10 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-md text-white flex items-center justify-center transition shadow-sm active:scale-95"
-                  >
-                    <Plus className="w-5 h-5 stroke-[2.5]" />
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between text-xs text-white/85 pt-1">
-                  <span>{activeQrs.length} Active QR Available</span>
-                  <span className="bg-white/20 px-2.5 py-0.5 rounded-full text-[11px] font-medium backdrop-blur-sm">
-                    {state.profile.farmerCategory}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5 pt-2">
-                  <button
-                    onClick={() => primaryQr && setSelectedQrModal(primaryQr)}
-                    className="py-2.5 px-3 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-98"
-                  >
-                    <QrCode className="w-4 h-4" />
-                    <span>Show Active QR</span>
-                  </button>
-                  <button
-                    onClick={() => setShowLogSpendModal(true)}
-                    className="py-2.5 px-3 rounded-2xl bg-white text-[#4F46E5] text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm active:scale-98 hover:bg-white/95"
-                  >
-                    <ArrowDownLeft className="w-4 h-4 stroke-[2.5]" />
-                    <span>Log UPI Spend</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* QUICK SERVICE 4 TILES */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between px-1">
-                <h2 className="text-sm font-bold text-neutral-800">Quick Services</h2>
-                <span className="text-xs text-indigo-600 font-semibold">Rural Tools</span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                {/* Tile 1: Active QR Card */}
-                <div
-                  onClick={() => primaryQr && setSelectedQrModal(primaryQr)}
-                  className="cursor-pointer bg-white rounded-3xl p-4 border border-neutral-150 shadow-soft hover:shadow-card transition flex flex-col justify-between h-36 group"
-                >
-                  <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">
-                    <QrCode className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-sm text-neutral-900 leading-snug">Active Subsidy QR</h3>
-                    <p className="text-xs text-indigo-600 font-semibold mt-0.5 tabular-nums">
-                      ₹{totalRemainingRupees.toLocaleString('en-IN')} ready
-                    </p>
-                  </div>
-                </div>
-
-                {/* Tile 2: Piggy Bank Locker & Investments */}
-                <div
-                  onClick={() => setBeneficiaryTab('piggy')}
-                  className="cursor-pointer bg-white rounded-3xl p-4 border border-neutral-150 shadow-soft hover:shadow-card transition flex flex-col justify-between h-36 group"
-                >
-                  <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
-                    <Coins className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-sm text-neutral-900 leading-snug">Piggy Bank Locker</h3>
-                    <p className="text-xs text-emerald-600 font-semibold mt-0.5 tabular-nums">
-                      ₹{totalRoundupRupees.toLocaleString('en-IN')} saved · Invest
-                    </p>
-                  </div>
-                </div>
-
-                {/* Tile 3: Google Messages SMS */}
-                <div
-                  onClick={() => setBeneficiaryTab('messages')}
-                  className="cursor-pointer bg-white rounded-3xl p-4 border border-neutral-150 shadow-soft hover:shadow-card transition flex flex-col justify-between h-36 group"
-                >
-                  <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Smartphone className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-sm text-neutral-900 leading-snug">Google Messages</h3>
-                    <p className="text-xs text-neutral-500 mt-0.5">UPI & DBT SMS tracker</p>
-                  </div>
-                </div>
-
-                {/* Tile 4: RAG Scheme Guide */}
-                <div
-                  onClick={() => setBeneficiaryTab('schemes')}
-                  className="cursor-pointer bg-white rounded-3xl p-4 border border-neutral-150 shadow-soft hover:shadow-card transition flex flex-col justify-between h-36 group"
-                >
-                  <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition">
-                    <Sparkles className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-sm text-neutral-900 leading-snug">Schemes & RAG</h3>
-                    <p className="text-xs text-amber-600 font-semibold mt-0.5">
-                      {state.schemes.filter((s) => s.category === state.profile.farmerCategory).length} Grants Match
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* CLEAN ACTIVE QR CARDS (Cleaned up, no messy / shabby values) */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between px-1">
-                <h2 className="text-sm font-bold text-neutral-800">Subsidy Allocation Cards</h2>
-                <span className="text-xs text-neutral-400 font-medium">Single Active Token</span>
-              </div>
-
-              <div className="space-y-3">
-                {activeQrs.map((qr) => (
-                  <div
-                    key={qr.id}
-                    onClick={() => setSelectedQrModal(qr)}
-                    className="cursor-pointer p-4 rounded-3xl bg-white border border-neutral-200/80 shadow-soft hover:border-indigo-300 transition flex items-center justify-between gap-3"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
-                        <QrCode className="w-5 h-5" />
-                      </div>
-                      <div className="min-w-0">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 uppercase tracking-wide">
-                          {qr.parentQrId ? 'Active Child QR' : 'Initial Grant QR'}
+                  <div className="relative z-10 space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="text-xs uppercase tracking-wider text-white/80 font-medium">
+                          Current Subsidy Balance
                         </span>
-                        <h4 className="text-sm font-bold text-neutral-900 truncate mt-0.5">
-                          {qr.schemeName}
-                        </h4>
-                        <p className="text-xs text-neutral-500 font-mono">Token: {qr.id}</p>
+                        <div className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1 tabular-nums">
+                          ₹{totalRemainingRupees.toLocaleString('en-IN')}.00
+                        </div>
                       </div>
+                      <button
+                        onClick={triggerManualDemoCredit}
+                        title="Simulate DBT Credit (+₹4,000)"
+                        className="w-11 h-11 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-md text-white flex items-center justify-center transition shadow-sm active:scale-95"
+                      >
+                        <Plus className="w-5 h-5 stroke-[2.5]" />
+                      </button>
                     </div>
 
-                    <div className="text-right shrink-0">
-                      <span className="text-base font-extrabold text-neutral-900 block tabular-nums">
-                        ₹{(qr.remainingSnapshotPaise / 100).toLocaleString('en-IN')}
+                    <div className="flex items-center justify-between text-xs text-white/85 pt-1">
+                      <span>{activeQrs.length} Active QR Available</span>
+                      <span className="bg-white/20 px-2.5 py-0.5 rounded-full text-[11px] font-medium backdrop-blur-sm">
+                        {state.profile.farmerCategory}
                       </span>
-                      <span className="text-[11px] text-indigo-600 font-semibold">Tap to Show</span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 pt-2">
+                      <button
+                        onClick={() => primaryQr && setSelectedQrModal(primaryQr)}
+                        className="py-3 px-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-white text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-98"
+                      >
+                        <QrCode className="w-4 h-4" />
+                        <span>Show Active QR</span>
+                      </button>
+                      <button
+                        onClick={() => setShowLogSpendModal(true)}
+                        className="py-3 px-3.5 rounded-2xl bg-white text-[#4F46E5] text-xs font-bold flex items-center justify-center gap-2 transition shadow-sm active:scale-98 hover:bg-white/95"
+                      >
+                        <ArrowDownLeft className="w-4 h-4 stroke-[2.5]" />
+                        <span>Log UPI Spend</span>
+                      </button>
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
+                </div>
 
-            {/* RECENT TRANSACTIONS */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between px-1">
-                <h2 className="text-sm font-bold text-neutral-800">Recent Transactions</h2>
-                <button
-                  onClick={() => setBeneficiaryTab('messages')}
-                  className="text-xs text-indigo-600 font-semibold hover:underline"
-                >
-                  View SMS
-                </button>
-              </div>
+                {/* CLEAN ACTIVE QR ALLOCATION CARDS */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between px-1">
+                    <h2 className="text-sm font-bold text-neutral-800">Subsidy Allocation Cards</h2>
+                    <span className="text-xs text-neutral-400 font-medium">Single Active Token</span>
+                  </div>
 
-              <div className="bg-white rounded-3xl p-3 border border-neutral-200/80 shadow-soft divide-y divide-neutral-100">
-                {state.transactions.slice(0, 4).map((tx) => (
-                  <div key={tx.id} className="py-3 px-2 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
+                  <div className="space-y-3">
+                    {activeQrs.map((qr) => (
                       <div
-                        className={`w-10 h-10 rounded-2xl flex items-center justify-center text-xs font-bold shrink-0 ${
-                          tx.txType === 'CREDIT'
-                            ? 'bg-emerald-100 text-emerald-700'
-                            : tx.sourceApp === 'Merchant_QR'
-                            ? 'bg-indigo-100 text-indigo-700'
-                            : 'bg-neutral-100 text-neutral-700'
-                        }`}
+                        key={qr.id}
+                        onClick={() => setSelectedQrModal(qr)}
+                        className="cursor-pointer p-4 rounded-3xl bg-white border border-neutral-200/80 shadow-soft hover:border-indigo-300 transition flex items-center justify-between gap-3"
                       >
-                        {tx.sourceApp === 'PhonePe' ? 'P' : tx.sourceApp === 'GPay' ? 'G' : tx.sourceApp === 'Merchant_QR' ? 'QR' : '₹'}
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
+                            <QrCode className="w-5 h-5" />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 uppercase tracking-wide">
+                              {qr.parentQrId ? 'Active Child QR' : 'Initial Grant QR'}
+                            </span>
+                            <h4 className="text-sm font-bold text-neutral-900 truncate mt-0.5">
+                              {qr.schemeName}
+                            </h4>
+                            <p className="text-xs text-neutral-500 font-mono">Token: {qr.id}</p>
+                          </div>
+                        </div>
+
+                        <div className="text-right shrink-0">
+                          <span className="text-base font-extrabold text-neutral-900 block tabular-nums">
+                            ₹{(qr.remainingSnapshotPaise / 100).toLocaleString('en-IN')}
+                          </span>
+                          <span className="text-[11px] text-indigo-600 font-semibold">Tap to Show</span>
+                        </div>
                       </div>
-                      <div className="min-w-0">
-                        <h4 className="text-sm font-semibold text-neutral-900 truncate">
-                          {tx.description}
-                        </h4>
-                        <p className="text-[11px] text-neutral-400">
-                          {new Date(tx.observedAt).toLocaleDateString('en-IN', {
-                            day: 'numeric',
-                            month: 'short',
-                          })}
+                    ))}
+                  </div>
+                </div>
+
+                {/* RECENT TRANSACTIONS */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between px-1">
+                    <h2 className="text-sm font-bold text-neutral-800">Recent Transactions</h2>
+                    <button
+                      onClick={() => setBeneficiaryTab('messages')}
+                      className="text-xs text-indigo-600 font-semibold hover:underline"
+                    >
+                      View All SMS
+                    </button>
+                  </div>
+
+                  <div className="bg-white rounded-3xl p-4 border border-neutral-200/80 shadow-soft divide-y divide-neutral-100">
+                    {state.transactions.slice(0, 5).map((tx) => (
+                      <div key={tx.id} className="py-3 px-1 flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div
+                            className={`w-10 h-10 rounded-2xl flex items-center justify-center text-xs font-bold shrink-0 ${
+                              tx.txType === 'CREDIT'
+                                ? 'bg-emerald-100 text-emerald-700'
+                                : tx.sourceApp === 'Merchant_QR'
+                                ? 'bg-indigo-100 text-indigo-700'
+                                : 'bg-neutral-100 text-neutral-700'
+                            }`}
+                          >
+                            {tx.sourceApp === 'PhonePe' ? 'P' : tx.sourceApp === 'GPay' ? 'G' : tx.sourceApp === 'Merchant_QR' ? 'QR' : '₹'}
+                          </div>
+                          <div className="min-w-0">
+                            <h4 className="text-sm font-semibold text-neutral-900 truncate">
+                              {tx.description}
+                            </h4>
+                            <p className="text-[11px] text-neutral-400">
+                              {new Date(tx.observedAt).toLocaleDateString('en-IN', {
+                                day: 'numeric',
+                                month: 'short',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="text-right shrink-0">
+                          <span
+                            className={`text-sm font-extrabold tabular-nums block ${
+                              tx.txType === 'CREDIT' ? 'text-emerald-600' : 'text-neutral-900'
+                            }`}
+                          >
+                            {tx.txType === 'CREDIT' ? '+' : '-'}₹{(tx.amountPaise / 100).toLocaleString('en-IN')}
+                          </span>
+                          {tx.roundupSavedPaise > 0 && (
+                            <span className="text-[10px] text-indigo-600 font-semibold">
+                              +₹{(tx.roundupSavedPaise / 100).toFixed(0)} saved
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column (5 cols): Live Scannable QR, Quick Services, Utilization Progress */}
+              <div className="lg:col-span-5 space-y-6">
+                {/* Desktop Scannable QR Card */}
+                {primaryQr && (
+                  <div className="bg-white rounded-[28px] p-5 sm:p-6 border border-neutral-200/80 shadow-soft text-center space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">
+                        {primaryQr.parentQrId ? 'Child QR' : 'Parent QR'} · ACTIVE
+                      </span>
+                      <button
+                        onClick={() => setSelectedQrModal(primaryQr)}
+                        className="text-xs font-semibold text-indigo-600 hover:underline flex items-center gap-1"
+                      >
+                        <span>Fullscreen</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </button>
+                    </div>
+
+                    <div>
+                      <h3 className="font-bold text-sm text-neutral-900">{primaryQr.schemeName}</h3>
+                      <div className="text-2xl font-extrabold text-indigo-600 tabular-nums mt-0.5">
+                        ₹{(primaryQr.remainingSnapshotPaise / 100).toLocaleString('en-IN')}.00
+                      </div>
+                      <p className="text-[11px] text-neutral-400">Available at Cauvery Raitha Kendra POS</p>
+                    </div>
+
+                    <div className="bg-neutral-50 p-4 rounded-3xl border border-neutral-200 inline-block mx-auto">
+                      <QRCodeSVG
+                        value={`${appOrigin}/verify/${primaryQr.opaqueToken}`}
+                        size={170}
+                        level="M"
+                      />
+                      <p className="mt-2 text-[10px] font-mono text-neutral-400 truncate max-w-[170px]">
+                        {primaryQr.opaqueToken.slice(0, 20)}...
+                      </p>
+                    </div>
+
+                    <p className="text-[11px] text-neutral-500 leading-snug">
+                      Merchant scans this QR code at checkout to deduct fertilizer or seed input costs.
+                    </p>
+                  </div>
+                )}
+
+                {/* QUICK SERVICE 4 TILES */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between px-1">
+                    <h2 className="text-sm font-bold text-neutral-800">Quick Services</h2>
+                    <span className="text-xs text-indigo-600 font-semibold">Rural Tools</span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    {/* Tile 1: Active QR Card */}
+                    <div
+                      onClick={() => primaryQr && setSelectedQrModal(primaryQr)}
+                      className="cursor-pointer bg-white rounded-3xl p-4 border border-neutral-150 shadow-soft hover:shadow-card transition flex flex-col justify-between h-32 group"
+                    >
+                      <div className="w-9 h-9 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">
+                        <QrCode className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-xs text-neutral-900 leading-snug">Subsidy QR</h3>
+                        <p className="text-[11px] text-indigo-600 font-semibold mt-0.5 tabular-nums">
+                          ₹{totalRemainingRupees.toLocaleString('en-IN')} ready
                         </p>
                       </div>
                     </div>
 
-                    <div className="text-right shrink-0">
-                      <span
-                        className={`text-sm font-extrabold tabular-nums block ${
-                          tx.txType === 'CREDIT' ? 'text-emerald-600' : 'text-neutral-900'
-                        }`}
-                      >
-                        {tx.txType === 'CREDIT' ? '+' : '-'}₹{(tx.amountPaise / 100).toLocaleString('en-IN')}
-                      </span>
-                      {tx.roundupSavedPaise > 0 && (
-                        <span className="text-[10px] text-indigo-600 font-semibold">
-                          +₹{(tx.roundupSavedPaise / 100).toFixed(0)} saved
-                        </span>
-                      )}
+                    {/* Tile 2: Piggy Bank Locker & Investments */}
+                    <div
+                      onClick={() => setBeneficiaryTab('piggy')}
+                      className="cursor-pointer bg-white rounded-3xl p-4 border border-neutral-150 shadow-soft hover:shadow-card transition flex flex-col justify-between h-32 group"
+                    >
+                      <div className="w-9 h-9 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
+                        <Coins className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-xs text-neutral-900 leading-snug">Piggy Bank</h3>
+                        <p className="text-[11px] text-emerald-600 font-semibold mt-0.5 tabular-nums">
+                          ₹{totalRoundupRupees.toLocaleString('en-IN')} saved
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Tile 3: Google Messages SMS */}
+                    <div
+                      onClick={() => setBeneficiaryTab('messages')}
+                      className="cursor-pointer bg-white rounded-3xl p-4 border border-neutral-150 shadow-soft hover:shadow-card transition flex flex-col justify-between h-32 group"
+                    >
+                      <div className="w-9 h-9 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
+                        <Smartphone className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-xs text-neutral-900 leading-snug">Messages Ingest</h3>
+                        <p className="text-[11px] text-neutral-500 mt-0.5">UPI SMS tracker</p>
+                      </div>
+                    </div>
+
+                    {/* Tile 4: RAG Scheme Guide */}
+                    <div
+                      onClick={() => setBeneficiaryTab('schemes')}
+                      className="cursor-pointer bg-white rounded-3xl p-4 border border-neutral-150 shadow-soft hover:shadow-card transition flex flex-col justify-between h-32 group"
+                    >
+                      <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition">
+                        <Sparkles className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-xs text-neutral-900 leading-snug">Schemes & RAG</h3>
+                        <p className="text-[11px] text-amber-600 font-semibold mt-0.5">
+                          2,066 Official Grants
+                        </p>
+                      </div>
                     </div>
                   </div>
-                ))}
+                </div>
+
+                {/* Utilization Progress Card */}
+                <div className="bg-white rounded-3xl p-5 border border-neutral-200/80 shadow-soft space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-bold text-xs text-neutral-900 uppercase tracking-wide">
+                      Subsidy Utilization Status
+                    </h3>
+                    <span className="text-xs font-bold text-indigo-600 tabular-nums">
+                      {utilizationPercent}% Used
+                    </span>
+                  </div>
+
+                  <div className="w-full bg-neutral-100 rounded-full h-3 overflow-hidden">
+                    <div
+                      className="bg-gradient-to-r from-indigo-500 to-purple-600 h-3 rounded-full transition-all duration-500"
+                      style={{ width: `${utilizationPercent}%` }}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
+                    <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/60">
+                      <span className="text-[10px] text-neutral-400 block font-semibold">Total Granted</span>
+                      <span className="font-extrabold text-neutral-900 tabular-nums">
+                        ₹{totalInitialRupees.toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/60">
+                      <span className="text-[10px] text-emerald-600 block font-semibold">Remaining Active</span>
+                      <span className="font-extrabold text-emerald-700 tabular-nums">
+                        ₹{totalRemainingRupees.toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1552,145 +1859,171 @@ export default function App() {
 
         {/* ==================== SUB-TAB 2: PIGGY BANK (SAVINGS LOCKER & INVESTMENTS) ==================== */}
         {beneficiaryTab === 'piggy' && (
-          <div className="space-y-5">
-            {/* Piggy Bank Hero Card */}
-            <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-600 via-teal-700 to-indigo-800 text-white p-6 shadow-card">
-              <div className="pointer-events-none absolute -right-8 -top-8 w-36 h-36 rounded-full border border-white/20" />
-              <div className="space-y-3">
-                <span className="text-xs uppercase tracking-wider text-emerald-200 font-semibold block">
-                  Piggy Bank · Virtual Digital Locker
-                </span>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="text-3xl font-extrabold tabular-nums">
-                      ₹{totalRoundupRupees.toLocaleString('en-IN')}
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Left Column (6 cols): Piggy Hero Card & Round-Off Rules */}
+              <div className="lg:col-span-6 space-y-6">
+                {/* Piggy Bank Hero Card */}
+                <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-600 via-teal-700 to-indigo-800 text-white p-6 sm:p-7 shadow-card">
+                  <div className="pointer-events-none absolute -right-8 -top-8 w-40 h-40 rounded-full border border-white/20" />
+                  <div className="space-y-4">
+                    <span className="text-xs uppercase tracking-wider text-emerald-200 font-semibold block">
+                      Piggy Bank · Virtual Digital Locker
+                    </span>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="text-3xl sm:text-4xl font-extrabold tabular-nums">
+                          ₹{totalRoundupRupees.toLocaleString('en-IN')}.00
+                        </div>
+                        <p className="text-xs text-white/80 mt-1">
+                          Accumulated from automated ₹10 UPI transaction round-ups
+                        </p>
+                      </div>
+                      <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-3xl backdrop-blur-md shadow-sm">
+                        <Coins className="w-7 h-7 text-white" />
+                      </div>
                     </div>
-                    <p className="text-xs text-white/80 mt-0.5">
-                      Accumulated from ₹10 UPI transaction round-ups
-                    </p>
-                  </div>
-                  <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl backdrop-blur-md">
-                    <Coins className="w-6 h-6 text-white" />
+
+                    <div className="pt-2">
+                      <button
+                        onClick={() => setShowInvestModal(true)}
+                        className="w-full py-3 px-4 rounded-2xl bg-white text-emerald-800 font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 active:scale-98 hover:bg-neutral-50 transition"
+                      >
+                        <TrendingUp className="w-4 h-4 stroke-[2.5]" />
+                        <span>Allocate & Invest Saved Amount</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
 
-                <div className="pt-2">
-                  <button
-                    onClick={() => setShowInvestModal(true)}
-                    className="w-full py-2.5 px-4 rounded-2xl bg-white text-emerald-800 font-bold text-xs shadow-md flex items-center justify-center gap-1.5 active:scale-98 transition"
-                  >
-                    <TrendingUp className="w-4 h-4 stroke-[2.5]" />
-                    <span>Allocate & Invest Saved Amount</span>
-                  </button>
-                </div>
-              </div>
-            </div>
+                {/* How Round-Off Works explanation card */}
+                <div className="p-5 rounded-3xl bg-white border border-neutral-200/80 shadow-soft text-xs space-y-3">
+                  <h4 className="font-bold text-neutral-900 flex items-center gap-2 text-sm">
+                    <Info className="w-4 h-4 text-indigo-600" />
+                    <span>How the Piggy Bank Round-Off Works</span>
+                  </h4>
+                  <p className="text-neutral-600 leading-relaxed">
+                    Whenever you spend on groceries, fertilizer, or diesel via PhonePe or GPay, ArthaAI rounds
+                    the amount to the next ₹10. For instance, ₹488 spent saves ₹2 into your Piggy Bank locker.
+                    Once accumulated, you can invest these savings directly into high-yield government gold bonds
+                    or local farming funds.
+                  </p>
 
-            {/* Active Mock Investment Portfolio Breakdown */}
-            <div className="bg-white rounded-3xl p-5 border border-neutral-200/80 shadow-soft space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="font-bold text-sm text-neutral-900">Your Investment Portfolio</h3>
-                  <p className="text-xs text-neutral-500">Allocated from round-off savings</p>
-                </div>
-                <span className="text-xs font-bold text-indigo-600 tabular-nums">
-                  ₹{totalInvestedRupees.toLocaleString('en-IN')} Total
-                </span>
-              </div>
-
-              {/* Fund list */}
-              <div className="space-y-3">
-                {/* 1. Sovereign Gold Bonds */}
-                <div className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                      <Landmark className="w-5 h-5" />
+                  <div className="grid grid-cols-3 gap-2 pt-1 text-center">
+                    <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-100">
+                      <span className="text-[10px] text-neutral-400 block font-semibold">Spend ₹488</span>
+                      <span className="font-bold text-emerald-600 tabular-nums">+₹2 Saved</span>
                     </div>
-                    <div>
-                      <h4 className="font-bold text-xs text-neutral-900">Govt Sovereign Gold Bonds</h4>
-                      <p className="text-[10px] text-emerald-600 font-medium">11.4% p.a. est · Zero Default</p>
+                    <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-100">
+                      <span className="text-[10px] text-neutral-400 block font-semibold">Spend ₹243</span>
+                      <span className="font-bold text-emerald-600 tabular-nums">+₹7 Saved</span>
                     </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="font-bold text-sm text-neutral-900 tabular-nums">₹{pGold}</span>
-                    <span className="text-[10px] text-neutral-400 block">Allocated</span>
-                  </div>
-                </div>
-
-                {/* 2. Soil Health Fund */}
-                <div className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                      <Sprout className="w-5 h-5" />
+                    <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-100">
+                      <span className="text-[10px] text-neutral-400 block font-semibold">Spend ₹342</span>
+                      <span className="font-bold text-emerald-600 tabular-nums">+₹8 Saved</span>
                     </div>
-                    <div>
-                      <h4 className="font-bold text-xs text-neutral-900">Soil Health & Bio-Inputs</h4>
-                      <p className="text-[10px] text-emerald-600 font-medium">8.5% p.a. est · Low Risk</p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="font-bold text-sm text-neutral-900 tabular-nums">₹{pSoil}</span>
-                    <span className="text-[10px] text-neutral-400 block">Allocated</span>
-                  </div>
-                </div>
-
-                {/* 3. Machinery Lease */}
-                <div className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-                      <Tractor className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-xs text-neutral-900">Machinery Lease Pool</h4>
-                      <p className="text-[10px] text-emerald-600 font-medium">9.2% p.a. est · Mod Risk</p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="font-bold text-sm text-neutral-900 tabular-nums">₹{pMach}</span>
-                    <span className="text-[10px] text-neutral-400 block">Allocated</span>
-                  </div>
-                </div>
-
-                {/* 4. Rural Infra Corporate Fund */}
-                <div className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
-                      <Building2 className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-xs text-neutral-900">Rural Infra Corp Fund</h4>
-                      <p className="text-[10px] text-emerald-600 font-medium">7.8% p.a. est · Low-Med</p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="font-bold text-sm text-neutral-900 tabular-nums">₹{pCorp}</span>
-                    <span className="text-[10px] text-neutral-400 block">Allocated</span>
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* How Round-Off Works explanation card */}
-            <div className="p-4 rounded-3xl bg-neutral-100 border border-neutral-200 text-xs space-y-2">
-              <h4 className="font-bold text-neutral-900 flex items-center gap-1.5">
-                <Info className="w-4 h-4 text-indigo-600" />
-                <span>How the Piggy Bank Round-Off Works</span>
-              </h4>
-              <p className="text-neutral-600 leading-relaxed">
-                Whenever you spend on groceries, fertilizer, or diesel via PhonePe or GPay, ArthaAI rounds
-                the amount to the next ₹10. For instance, ₹488 spent saves ₹2 into your Piggy Bank locker.
-                Once accumulated, you can invest these savings directly into high-yield government gold bonds
-                or local farming funds.
-              </p>
+              {/* Right Column (6 cols): Investment Portfolio & Compounding Growth Calculator */}
+              <div className="lg:col-span-6 space-y-6">
+                {/* Active Mock Investment Portfolio Breakdown */}
+                <div className="bg-white rounded-3xl p-5 sm:p-6 border border-neutral-200/80 shadow-soft space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="font-bold text-sm text-neutral-900">Your Investment Portfolio</h3>
+                      <p className="text-xs text-neutral-500">Allocated from round-off savings</p>
+                    </div>
+                    <span className="text-xs font-bold text-indigo-600 tabular-nums bg-indigo-50 px-2.5 py-1 rounded-full">
+                      ₹{totalInvestedRupees.toLocaleString('en-IN')} Total
+                    </span>
+                  </div>
+
+                  {/* Fund list */}
+                  <div className="space-y-3">
+                    {/* 1. Sovereign Gold Bonds */}
+                    <div className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                          <Landmark className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-xs text-neutral-900">Govt Sovereign Gold Bonds</h4>
+                          <p className="text-[10px] text-emerald-600 font-medium">11.4% p.a. est · Zero Default</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <span className="font-bold text-sm text-neutral-900 tabular-nums">₹{pGold}</span>
+                        <span className="text-[10px] text-neutral-400 block">Allocated</span>
+                      </div>
+                    </div>
+
+                    {/* 2. Soil Health Fund */}
+                    <div className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                          <Sprout className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-xs text-neutral-900">Soil Health & Bio-Inputs</h4>
+                          <p className="text-[10px] text-emerald-600 font-medium">8.5% p.a. est · Low Risk</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <span className="font-bold text-sm text-neutral-900 tabular-nums">₹{pSoil}</span>
+                        <span className="text-[10px] text-neutral-400 block">Allocated</span>
+                      </div>
+                    </div>
+
+                    {/* 3. Machinery Lease */}
+                    <div className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                          <Tractor className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-xs text-neutral-900">Machinery Lease Pool</h4>
+                          <p className="text-[10px] text-emerald-600 font-medium">9.2% p.a. est · Mod Risk</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <span className="font-bold text-sm text-neutral-900 tabular-nums">₹{pMach}</span>
+                        <span className="text-[10px] text-neutral-400 block">Allocated</span>
+                      </div>
+                    </div>
+
+                    {/* 4. Rural Infra Corporate Fund */}
+                    <div className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                          <Building2 className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-xs text-neutral-900">Rural Infra Corp Fund</h4>
+                          <p className="text-[10px] text-emerald-600 font-medium">7.8% p.a. est · Low-Med</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <span className="font-bold text-sm text-neutral-900 tabular-nums">₹{pCorp}</span>
+                        <span className="text-[10px] text-neutral-400 block">Allocated</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         )}
 
         {/* ==================== SUB-TAB 3: GOOGLE MESSAGES SIMULATOR ==================== */}
         {beneficiaryTab === 'messages' && (
-          <div className="space-y-5">
-            {/* Google Messages Header & Quick Actions */}
-            <div className="bg-white rounded-3xl p-4 border border-neutral-200/80 shadow-soft space-y-3.5">
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Left Column (5 cols): Google Messages Phone Feed & Simulators */}
+              <div className="lg:col-span-5 space-y-6">
+                {/* Google Messages Header & Quick Actions */}
+                <div className="bg-white rounded-3xl p-4 border border-neutral-200/80 shadow-soft space-y-3.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-base shadow-sm">
@@ -1875,7 +2208,10 @@ export default function App() {
                 </div>
               ))}
             </div>
+          </div>
 
+          {/* Right Column (7 cols): Visual Log Audit Trail & Analytics */}
+          <div className="lg:col-span-7 space-y-6">
             {/* ========================================================================= */}
             {/* VISUAL LOG SECTION: AUDIT TRAIL OF PREVIOUSLY PARSED SMS TRANSACTIONS   */}
             {/* ========================================================================= */}
@@ -2447,13 +2783,18 @@ export default function App() {
               </div>
             </div>
           </div>
-        )}
+        </div>
+      </div>
+    )}
 
         {/* ==================== SUB-TAB 4: SCHEMES & RAG ==================== */}
         {beneficiaryTab === 'schemes' && (
-          <div className="space-y-5">
-            {/* AI Voice & Text RAG Coach Card */}
-            <div className="bg-white rounded-3xl p-5 border border-neutral-200 shadow-soft space-y-4">
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Left Column (5 cols): AI Coach & Financial Diagnosis */}
+              <div className="lg:col-span-5 space-y-6">
+                {/* AI Voice & Text RAG Coach Card */}
+                <div className="bg-white rounded-3xl p-5 border border-neutral-200 shadow-soft space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-sm text-neutral-900 flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-indigo-600" />
@@ -2466,9 +2807,12 @@ export default function App() {
 
               <div className="flex flex-wrap gap-1.5">
                 {[
+                  'Borewell & drip irrigation subsidies',
+                  'Tractor & machinery schemes',
+                  'Crop insurance (PMFBY) claim',
                   'How much subsidy QR balance is left?',
-                  'Which schemes match my farm?',
                   'When is my next DBT expected?',
+                  'Invest Piggy Locker into Gold Bonds',
                 ].map((preset) => (
                   <button
                     key={preset}
@@ -2670,7 +3014,10 @@ export default function App() {
                 </div>
               )}
             </div>
+          </div>
 
+          {/* Right Column (7 cols): ArthaAI RAG Hybrid Ranking Engine Explorer */}
+          <div className="lg:col-span-7 space-y-6">
             {/* ========================================================================= */}
             {/* ARTHAAI RAG ENGINE • MYSCHEME HYBRID RANK EXPLORER (mkmithun6459/ArthaAI_RAG) */}
             {/* ========================================================================= */}
@@ -3036,12 +3383,14 @@ export default function App() {
               </div>
             </div>
           </div>
-        )}
-      </main>
+        </div>
+      </div>
+    )}
+  </main>
 
-      {/* ===================== FLOATING BOTTOM NAVIGATION DOCK (NO MERCHANT TAB!) ===================== */}
-      <div className="fixed bottom-0 inset-x-0 z-40 p-4 pointer-events-none">
-        <div className="max-w-md mx-auto pointer-events-auto">
+  {/* ===================== FLOATING BOTTOM NAVIGATION DOCK (Mobile Only - Desktop uses Top Header Nav) ===================== */}
+  <div className="fixed bottom-0 inset-x-0 z-40 p-4 pointer-events-none md:hidden">
+    <div className="max-w-md mx-auto pointer-events-auto">
           <div className="relative bg-white/95 backdrop-blur-xl border border-neutral-200/80 rounded-[32px] px-3 py-2 shadow-dock flex items-center justify-around">
             {/* Tab 1: Wallet (Home) */}
             <button
@@ -3105,7 +3454,7 @@ export default function App() {
       {/* ===================== MODAL: INVEST SAVINGS LOCKER INTO MOCK FUNDS ===================== */}
       {showInvestModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-          <div className="max-w-sm w-full rounded-[32px] bg-white p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="max-w-sm sm:max-w-lg w-full rounded-[32px] bg-white p-6 sm:p-7 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-base text-neutral-900 flex items-center gap-1.5">
@@ -3258,7 +3607,7 @@ export default function App() {
       {/* ===================== FULLSCREEN HIGH-CONTRAST QR MODAL ===================== */}
       {selectedQrModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-          <div className="max-w-sm w-full rounded-[32px] bg-white p-6 space-y-4 shadow-2xl border border-neutral-100">
+          <div className="max-w-sm sm:max-w-md w-full rounded-[32px] bg-white p-6 sm:p-7 space-y-4 shadow-2xl border border-neutral-100">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-700">
                 {selectedQrModal.status} · {selectedQrModal.parentQrId ? 'CHILD QR' : 'PARENT QR'}
@@ -3314,7 +3663,7 @@ export default function App() {
       {/* ===================== LOG SPEND MODAL ===================== */}
       {showLogSpendModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="max-w-sm w-full rounded-[32px] bg-white p-6 space-y-4 shadow-2xl">
+          <div className="max-w-sm sm:max-w-md w-full rounded-[32px] bg-white p-6 sm:p-7 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-base text-neutral-900 flex items-center gap-2">
                 <Coins className="w-5 h-5 text-indigo-600" />
