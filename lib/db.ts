@@ -1,16 +1,20 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import {
+import os from 'os';
+import type {
   DatabaseState,
   FarmerCategory,
   QRRecord,
   SubsidyAllocation,
   UtilizationEntry,
   FinancialTransaction,
-} from './types';
+} from './types.ts';
 
-const DB_FILE = path.join(process.cwd(), '.arthaai-db.json');
+const PRIMARY_DB_FILE = path.join(process.cwd(), '.arthaai-db.json');
+const FALLBACK_DB_FILE = path.join(os.tmpdir(), '.arthaai-db.json');
+let activeDbFile = PRIMARY_DB_FILE;
+let memoryDb: DatabaseState | null = null;
 
 // In-process mutex lock to prevent concurrent race conditions during QR deduction
 let isLocked = false;
@@ -304,14 +308,25 @@ export function getInitialSeedState(): DatabaseState {
 }
 
 export function readDb(): DatabaseState {
+  if (memoryDb) {
+    return memoryDb;
+  }
   try {
-    if (!fs.existsSync(DB_FILE)) {
+    const fileToRead = fs.existsSync(activeDbFile)
+      ? activeDbFile
+      : fs.existsSync(FALLBACK_DB_FILE)
+        ? FALLBACK_DB_FILE
+        : null;
+
+    if (!fileToRead) {
       const seed = getInitialSeedState();
-      fs.writeFileSync(DB_FILE, JSON.stringify(seed, null, 2), 'utf-8');
+      memoryDb = seed;
+      writeDb(seed);
       return seed;
     }
-    const raw = fs.readFileSync(DB_FILE, 'utf-8');
+    const raw = fs.readFileSync(fileToRead, 'utf-8');
     const state = JSON.parse(raw) as DatabaseState;
+    let mutated = false;
     if (!state.portfolio) {
       state.portfolio = {
         soilHealthPaise: 40000,
@@ -319,20 +334,37 @@ export function readDb(): DatabaseState {
         goldBondsPaise: 50000,
         corpFundsPaise: 15000,
       };
-      writeDb(state);
+      mutated = true;
     }
     if (!state.profile.role) {
       state.profile.role = 'FARMER';
+      mutated = true;
+    }
+    memoryDb = state;
+    if (mutated) {
       writeDb(state);
     }
     return state;
   } catch {
-    return getInitialSeedState();
+    const seed = getInitialSeedState();
+    memoryDb = seed;
+    return seed;
   }
 }
 
 export function writeDb(state: DatabaseState): void {
-  fs.writeFileSync(DB_FILE, JSON.stringify(state, null, 2), 'utf-8');
+  memoryDb = state;
+  const serialized = JSON.stringify(state, null, 2);
+  try {
+    fs.writeFileSync(activeDbFile, serialized, 'utf-8');
+  } catch {
+    try {
+      activeDbFile = FALLBACK_DB_FILE;
+      fs.writeFileSync(activeDbFile, serialized, 'utf-8');
+    } catch {
+      // Keep in-memory state when filesystem is strictly read-only
+    }
+  }
 }
 
 export function allocateInvestment(params: {

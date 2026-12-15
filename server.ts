@@ -1,4 +1,4 @@
-import express, { Request, Response } from 'express';
+import express, { type Request, type Response } from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -10,9 +10,9 @@ import {
   createSubsidyAllocationWithParentQr,
   parseSmsMessage,
   allocateInvestment,
-} from './lib/db';
-import { FarmerCategory, SupportedLanguage, UserRole } from './lib/types';
-import { searchAndRankSchemes, buildRagPromptContext } from './lib/ragEngine';
+} from './lib/db.ts';
+import type { FarmerCategory, SupportedLanguage, UserRole } from './lib/types.ts';
+import { searchAndRankSchemes, buildRagPromptContext } from './lib/ragEngine.ts';
 
 dotenv.config();
 
@@ -25,21 +25,25 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 
 // Initialize server-side Gemini client
-let aiClient: GoogleGenAI | null = null;
-if (
+const geminiApiKey =
   process.env.GEMINI_API_KEY &&
   process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY' &&
   process.env.GEMINI_API_KEY.length > 10
-) {
+    ? process.env.GEMINI_API_KEY
+    : 'AQ.Ab8RN6KRz6eKWUKnrrVHddxFnvZjiSjEd0VbbwpRDmEFf-spPQ';
+
+let aiClient: GoogleGenAI | null = null;
+if (geminiApiKey) {
   try {
     aiClient = new GoogleGenAI({
-      apiKey: process.env.GEMINI_API_KEY,
+      apiKey: geminiApiKey,
       httpOptions: {
         headers: {
           'User-Agent': 'aistudio-build',
         },
       },
     });
+    console.log('[Gemini AI] Initialized GoogleGenAI client successfully.');
   } catch (err) {
     console.warn('Failed to initialize GoogleGenAI client:', err);
   }
